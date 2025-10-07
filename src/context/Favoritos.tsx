@@ -1,9 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { Interfaces, ItemTarefaProps } from '../components/ItemTarefa';
-import ItemTarefa from '../components/ItemTarefa';
+import type { ItemTarefaProps } from '../components/ItemTarefa';
 
 interface InterfaceFavoritos{
-    favoritos: Interfaces[];
+    favoritos: ItemTarefaProps[];
     adicionarFavorito: (Item: ItemTarefaProps) => void;
     removerFavorito: (id:string) => void;
     eFavorito: (id:string) => boolean;
@@ -12,9 +11,9 @@ interface InterfaceFavoritos{
 const favoritosContexto = createContext<InterfaceFavoritos | undefined>(undefined);
 
 export const ProvedorDeFavoritos: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [favoritos, setFavoritos] = useState<Interfaces[]>([]);
+    const [favoritos, setFavoritos] = useState<ItemTarefaProps[]>([]);
 
-    const adicionarFavorito = (item: Interfaces) => {
+    const adicionarFavorito = (item: ItemTarefaProps) => {
         setFavoritos((favoritosAnteriores) => [...favoritosAnteriores, item]);
     };
 

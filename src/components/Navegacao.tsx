@@ -4,7 +4,7 @@ import './Navegacao.css';
 const Navegacao = () => {
   return (
     <nav className="navegacao">
-      <Link to="/home">Tarefas</Link>
+      <Link to="/">Home</Link>
       <Link to="/favoritos">Favoritos</Link>
     </nav>
   );
